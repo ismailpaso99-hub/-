@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق سبحة المستغفر | ENG.Esmail Mostafa Ahmed</title>
+    <link rel="icon" type="image/png" href="loggo-icon_3.png">
+    
+    <!-- استيراد خطوط عربية أنيقة وعصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استيراد أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- تخصيص إعدادات Tailwind والألوان الإسلامية -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#043927',
+                            950: '#02261a',
+                        },
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#d4af37', // ذهبي ملكي
+                            600: '#b59226',
+                            700: '#8a6d19',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#f8f4ea',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية بنمط هندسي إسلامي خفيف وأنيق */
+        .islamic-pattern {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#043927 0.75px, #fdfbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        .islamic-hero-bg {
+            background: linear-gradient(135deg, #02261a 0%, #043927 50%, #064e3b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زخرفة هندسية إسلامية شفافة في الخلفية */
+        .islamic-hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='1.5'%3E%3Cpath d='M40 0l11.7 28.3L80 40l-28.3 11.7L40 80l-11.7-28.3L0 40l28.3-11.7z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+        }
+        .btn-gold-pulse {
+            animation: pulseGold 2.5s infinite;
+        }
+
+        /* تدرج ذهبي للنصوص */
+        .text-gold-gradient {
+            background: linear-gradient(to left, #facc15, #d4af37, #fde047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-cairo bg-sand-50 text-gray-800 antialiased selection:bg-gold-500 selection:text-emerald-950">
+
+    <!-- شريط البسملة العلوي -->
+    <div class="bg-emerald-950 text-gold-500 py-2.5 px-4 text-center border-b border-gold-500/30 relative z-50">
+        <p class="font-amiri text-xl md:text-2xl tracking-wide drop-shadow-sm">
+            ﷽
+        </p>
+        <span class="sr-only">بسم الله الرحمن الرحيم</span>
+    </div>
+
+    <!-- ترويسة الصفحة (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gold-500/25 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- الشعار الفني المعتمد على الاسم ENG.Esmail Mostafa Ahmed -->
+                <a href="#" class="flex items-center gap-3 group" aria-label="ENG.Esmail Mostafa Ahmed">
+                    <div class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-white border-2 border-gold-500 shadow-md overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                        <img src="11zon_cropped (87)_2.png" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/043927/d4af37?text=ENG';" 
+                             alt="ENG.Esmail Mostafa Ahmed Logo" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="text-right sm:text-left" dir="ltr">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-cinzel font-bold text-xs sm:text-sm px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 border border-gold-500/40">ENG.</span>
+                            <span class="font-cinzel font-bold text-base sm:text-lg text-emerald-900 tracking-wide group-hover:text-gold-600 transition-colors">
+                                Esmail Mostafa Ahmed
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 font-cairo tracking-wider">Visual Designer & Mobile App Developer</p>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل السريع (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-emerald-900">
+                    <a href="#hero" class="hover:text-gold-600 transition-colors py-2">الرئيسية</a>
+                    <a href="#features" class="hover:text-gold-600 transition-colors py-2">مميزات التطبيق</a>
+                    <a href="#how-it-works" class="hover:text-gold-600 transition-colors py-2">طريقة التثبيت</a>
+                    <a href="subhat-al-mustaghfir.apk" download="subhat-al-mustaghfir.apk" onclick="triggerDirectDownload(event)" class="px-5 py-2.5 rounded-xl bg-emerald-900 text-gold-400 hover:bg-emerald-850 border border-gold-500/50 shadow-md transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-android text-lg"></i>
+                        <span>تحميل APK</span>
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للهواتف -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-emerald-900 hover:bg-emerald-900/5 focus:outline-none" aria-label="فتح القائمة">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gold-500/20 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#hero" class="block px-4 py-2.5 rounded-xl text-emerald-900 font-semibold hover:bg-sand-100">الرئيسية</a>
+            <a href="#features" class="block px-4 py-2.5 rounded-xl text-emerald-900 font-semibold hover:bg-sand-100">مميزات التطبيق</a>
+            <a href="#how-it-works" class="block px-4 py-2.5 rounded-xl text-emerald-900 font-semibold hover:bg-sand-100">طريقة التثبيت</a>
+            <a href="subhat-al-mustaghfir.apk" download="subhat-al-mustaghfir.apk" onclick="triggerDirectDownload(event)" class="block text-center px-4 py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-600 text-emerald-950 font-bold shadow">
+                <i class="fa-solid fa-download ml-2"></i> تحميل التطبيق مباشرة
+            </a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="hero" class="islamic-hero-bg text-white py-16 md:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center space-y-6">
+                
+                <!-- النصوص وزر التحميل -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-sm font-semibold">
+                        <i class="fa-solid fa-star-and-crescent text-gold-400"></i>
+                        <span>اجعل لسانك رطباً بذكر الله في كل حين</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        تطبيق
+                        <span class="block text-gold-gradient font-amiri mt-2 text-5xl sm:text-6xl lg:text-7xl">
+                            سُبْحَةُ المُسْتَغْفِر
+                        </span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-emerald-100/90 leading-relaxed max-w-2xl mx-auto">
+                        رفيقك الإيماني اليومي بحزمة أندرويد أصلية خفيفة وسريعة؛ يجمع بين سبحة تفاعلية بحلقة تقدم دائرية، وباقة من الأذكار المأثورة مع بيان فضل كل ذكر، وإمكانية إضافة أورادك الخاصة، ومنبه مواقيت الصلاة والتذكير الدوري بالاستغفار.
+                    </p>
+
+                    <!-- أزرار الإجراء الرئيسية -->
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="subhat-al-mustaghfir.apk" 
+                           download="subhat-al-mustaghfir.apk"
+                           onclick="triggerDirectDownload(event)"
+                           class="btn-gold-pulse w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-gold-400 via-gold-500 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-emerald-950 font-extrabold text-lg shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-android text-2xl"></i>
+                            <div class="text-right">
+                                <span class="block leading-none">تحميل التطبيق الآن (APK)</span>
+                                <span class="text-xs font-semibold opacity-80" dir="ltr">subhat-al-mustaghfir.apk • حزمة أصلية</span>
+                            </div>
+                        </a>
+
+                        <a href="#features" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-gold-500/40 font-bold text-lg backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-sparkles text-gold-400"></i>
+                            <span>اكتشف المميزات</span>
+                        </a>
+                    </div>
+
+                    <!-- شارات الثقة والمعلومات السريعة -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center gap-6 text-sm text-emerald-200">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-gold-400"></i>
+                            <span>حزمة أصلية آمنة وخالية من الإعلانات</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-wifi text-gold-400"></i>
+                            <span>يعمل بكفاءة 100% دون اتصال بالإنترنت</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-code text-gold-400"></i>
+                            <span>تطوير: ENG.Esmail Mostafa</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- شريط إحصائيات ومواصفات الحزمة -->
+            <div class="mt-14 pt-8 border-t border-gold-500/20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white/5 backdrop-blur-xs rounded-2xl p-4 border border-gold-500/20">
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-amiri">+12</span>
+                    <span class="text-xs sm:text-sm text-emerald-100/80">ذكراً مأثوراً بفضله</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-xs rounded-2xl p-4 border border-gold-500/20">
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-amiri">5 صلوات</span>
+                    <span class="text-xs sm:text-sm text-emerald-100/80">منبه ذكي قابل للتخصيص</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-xs rounded-2xl p-4 border border-gold-500/20">
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-amiri">∞</span>
+                    <span class="text-xs sm:text-sm text-emerald-100/80">إضافة أوراد خاصة بلا حدود</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-xs rounded-2xl p-4 border border-gold-500/20">
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-gold-400 font-amiri">Android</span>
+                    <span class="text-xs sm:text-sm text-emerald-100/80">حزمة APK خفيفة وسريعة</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- فاصل زخرفي سفلي -->
+        <div class="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+    </section>
+
+    <!-- قسم المميزات والهوية البصرية -->
+    <section id="features" class="py-20 islamic-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-wider text-sm uppercase">لماذا تختار هذا التطبيق؟</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-2">
+                    مميزات صُممت بعناية لخدمة المسلم
+                </h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-emerald-900 via-gold-500 to-emerald-900 mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-600 mt-4 text-lg">
+                    حرصنا في تطوير التطبيق على الجمع بين المحتوى الإسلامي الموثوق والتجربة البصرية الهادئة والمريحة للعين في كل وقت.
+                </p>
+            </div>
+
+            <!-- شبكة البطاقات الأربع -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- البطاقة الأولى -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-gold-500/25 shadow-lg hover:shadow-2xl hover:border-gold-500 transition-all duration-300 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-900/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-gold-400 flex items-center justify-center text-3xl mb-6 shadow-md border border-gold-500/40 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">
+                        سبحة تفاعلية ذكية
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        عداد تسبيح بحلقة تقدم دائرية، ونصاب قابل للتخصيص (33، 99، 100، 1000، أو مفتوح) مع مؤثرات صوتية واهتزاز لطيف وحفظ تلقائي للحصيلة الإجمالية.
+                    </p>
+                </div>
+
+                <!-- البطاقة الثانية -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-gold-500/25 shadow-lg hover:shadow-2xl hover:border-gold-500 transition-all duration-300 group relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-900/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-gold-400 flex items-center justify-center text-3xl mb-6 shadow-md border border-gold-500/40 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">
+                        أذكار مأثورة وأوراد خاصة
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        يضم 12 ذكراً مأثوراً مع بيان فضل كل ذكر من السنة النبوية، بالإضافة إلى إمكانية كتابة وإضافة أذكارك وأدعيتك الخاصة وحفظها في قائمتك بكل سهولة.
+                    </p>
+                </div>
+
+                <!-- البطاقة الثالثة -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-gold-500/25 shadow-lg hover:shadow-2xl hover:border-gold-500 transition-all duration-300 group relative overflow-hidden" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-900/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-gold-400 flex items-center justify-center text-3xl mb-6 shadow-md border border-gold-500/40 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">
+                        منبه الصلاة والتذكير بالذكر
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        تنبيهات صوتية وإشعارات لمواقيت الصلوات الخمس قابلة للتعديل، مع خيار التذكير الدوري بالاستغفار على رأس كل ساعة لتعطير اللسان بالذكر.
+                    </p>
+                </div>
+
+                <!-- البطاقة الرابعة -->
+                <div class="reveal bg-white rounded-3xl p-8 border border-gold-500/25 shadow-lg hover:shadow-2xl hover:border-gold-500 transition-all duration-300 group relative overflow-hidden" style="transition-delay: 300ms;">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-900/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-gold-400 flex items-center justify-center text-3xl mb-6 shadow-md border border-gold-500/40 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-emerald-950 mb-3 group-hover:text-gold-600 transition-colors">
+                        شاشة ترحيب ووضع ليلي
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        تصميم مستوحى من النقوش الإسلامية يدعم التبديل الفوري بين الوضع النهاري الزمردي والوضع الليلي الداكن لراحة العين أثناء الذكر في الليل.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- قسم خطوات التثبيت والاستخدام -->
+            <div id="how-it-works" class="mt-20 bg-white rounded-3xl p-8 sm:p-10 border border-gold-500/25 shadow-lg reveal">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-gold-600 font-bold text-sm">بخطوات بسيطة وسريعة</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">كيفية تثبيت التطبيق على هاتفك</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-5 rounded-2xl bg-sand-50 border border-gold-500/20">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center text-lg">1</div>
+                        <h4 class="font-bold text-emerald-950 mb-1">حمّل ملف APK</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">اضغط على زر التحميل المباشر لتنزيل حزمة التطبيق <span class="font-mono" dir="ltr">subhat-al-mustaghfir.apk</span> على جهازك.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sand-50 border border-gold-500/20">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center text-lg">2</div>
+                        <h4 class="font-bold text-emerald-950 mb-1">اسمح بالتثبيت</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">افتح الملف من شريط الإشعارات وفعّل خيار التثبيت من هذا المصدر عند الطلب.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-sand-50 border border-gold-500/20">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-emerald-900 text-gold-400 font-bold flex items-center justify-center text-lg">3</div>
+                        <h4 class="font-bold text-emerald-950 mb-1">ابدأ رحلة الذكر</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">اختر وردك اليومي واضبط منبه الصلوات واستمتع بتجربة تسبيح هادئة ومريحة.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للتحميل المباشر (Download CTA Section) -->
+    <section id="download" class="py-20 islamic-hero-bg text-white relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 reveal">
+            
+            <div class="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gold-500/15 border-2 border-gold-500 flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-cloud-arrow-down text-4xl text-gold-400"></i>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-extrabold mb-4">
+                حمّل التطبيق الآن على هاتفك
+            </h2>
+            
+            <p class="text-lg text-emerald-100 max-w-2xl mx-auto mb-8 leading-relaxed">
+                احصل على الحزمة الرسمية الكاملة بصيغة <span class="text-gold-400 font-bold" dir="ltr">APK</span> برابط تحميل مباشر وسريع، وابدأ رحلتك الإيمانية اليومية بكل يسر وسهولة.
+            </p>
+
+            <!-- بطاقة تفاصيل ملف التحميل -->
+            <div class="bg-white/10 backdrop-blur-md border border-gold-500/30 rounded-3xl p-6 sm:p-8 max-w-xl mx-auto mb-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-white/15 pb-5 mb-5">
+                    <div class="flex items-center gap-3 text-right">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-900 border border-gold-500/50 flex items-center justify-center text-gold-400 text-2xl">
+                            <i class="fa-brands fa-android"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">حزمة تثبيت أندرويد الرسمية</h3>
+                            <p class="text-xs text-gold-300 font-mono" dir="ltr">subhat-al-mustaghfir.apk</p>
+                        </div>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
+                        متوافق مع Android 7.0+
+                    </span>
+                </div>
+
+                <!-- زر التحميل المباشر الرئيسي -->
+                <a href="subhat-al-mustaghfir.apk" 
+                   download="subhat-al-mustaghfir.apk"
+                   onclick="triggerDirectDownload(event)"
+                   class="w-full py-4 px-8 rounded-2xl bg-gradient-to-l from-gold-400 via-gold-500 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-emerald-950 font-extrabold text-xl shadow-lg hover:shadow-gold-500/30 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-download text-2xl"></i>
+                    <span>تحميل مباشر (<span dir="ltr">subhat-al-mustaghfir.apk</span>)</span>
+                </a>
+                
+                <p class="text-xs text-emerald-200/80 mt-4">
+                    <i class="fa-solid fa-circle-info text-gold-400 ml-1"></i>
+                    ملاحظة: تأكد من وجود ملف <span class="font-mono text-gold-300" dir="ltr">subhat-al-mustaghfir.apk</span> في نفس مجلد الصفحة عند الرفع، وتفعيل "التثبيت من مصادر غير معروفة" في إعدادات الهاتف.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-emerald-950 text-emerald-100 border-t border-gold-500/30 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- اقتباس إسلامي وعبارة شكر لله تعالى -->
+            <div class="text-center max-w-2xl mx-auto mb-10 pb-10 border-b border-emerald-800/80">
+                <p class="font-amiri text-2xl sm:text-3xl text-gold-400 mb-3 leading-relaxed">
+                    «الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ»
+                </p>
+                <p class="text-sm text-emerald-200/80">
+                    نسأل الله تعالى أن يجعل هذا العمل خالصًا لوجهه الكريم، وأن ينفع به المسلمين في كل مكان.
+                </p>
+            </div>
+
+            <!-- معلومات المطور وروابط التواصل -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-3" dir="ltr">
+                    <div class="w-11 h-11 rounded-xl bg-white border border-gold-500/60 overflow-hidden flex items-center justify-center shadow">
+                        <img src="11zon_cropped (87)_2.png" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/043927/d4af37?text=ENG';" 
+                             alt="ENG Logo" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-cinzel font-bold text-white text-sm">ENG.Esmail Mostafa Ahmed</p>
+                        <p class="text-xs text-emerald-300/70">تصميم وتطوير واجهات وتطبيقات الهاتف</p>
+                    </div>
+                </div>
+
+                <!-- رابط الملف الشخصي على LinkedIn -->
+                <div class="flex items-center gap-4">
+                    <a href="https://www.linkedin.com/in/esmail-ahmed-4a9a6b379/" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-xl bg-emerald-900/80 hover:bg-gold-500 text-gold-400 hover:text-emerald-950 border border-gold-500/40 font-semibold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-lg"></i>
+                        <span>تواصل عبر LinkedIn</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- حقوق النشر -->
+            <div class="text-center text-xs text-emerald-400/60 mt-8">
+                &copy; <span id="year"></span> جميع الحقوق محفوظة لـ ENG.Esmail Mostafa Ahmed.
+            </div>
+        </div>
+    </footer>
+
+    <!-- إشعار تفاعلي لطيف عند الضغط على زر التحميل -->
+    <div id="download-toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-emerald-950 text-white border-2 border-gold-500 rounded-2xl p-4 shadow-2xl flex items-center gap-4 max-w-sm">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check-circle text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-gold-400">جاري بدء التحميل المباشر...</h4>
+                <p class="text-xs text-emerald-100 mt-0.5">يتم الآن تنزيل ملف <span class="font-mono" dir="ltr">subhat-al-mustaghfir.apk</span> على جهازك.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحديث السنة الحالية في التذييل تلقائياً
+        const yearEl = document.getElementById('year');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
+
+        // التحكم في القائمة المنسدلة للهواتف
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // إظهار إشعار التحميل عند النقر على الرابط المباشر
+        function triggerDirectDownload(event) {
+            showDownloadToast();
+        }
+
+        function showDownloadToast() {
+            const toast = document.getElementById('download-toast');
+            if (!toast) return;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+
+        // حركة ظهور العناصر بانسيابية أثناء التمرير (Scroll Reveal)
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', revealElements);
+    </script>
+</body>
+</html>
